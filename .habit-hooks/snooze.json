@@ -1,0 +1,22 @@
+[
+  "app/blueprints/main.py",
+  "app/config.py",
+  "app/i18n.py",
+  "app/models.py",
+  "app/services/acquisition_policy.py",
+  "app/services/elo_service.py",
+  "app/services/stats_service.py",
+  "app/services/user_service.py",
+  "app/services/vote_service.py",
+  "gunicorn",
+  "openai",
+  "python-dotenv",
+  "pyyaml",
+  "scripts/analyze_data.py",
+  "scripts/manage_users.py",
+  "scripts/rename_model.py",
+  "tests/test_acquisition_policy.py",
+  "tests/test_config.py",
+  "tests/test_glicko2.py",
+  "tests/test_main_routes.py"
+]

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/kucherenko/jscpd/master/packages/jscpd/schema.json",
+  "path": [
+    "app",
+    "static"
+  ],
+  "format": [
+    "python",
+    "javascript"
+  ],
+  "ignore": [
+    "**/node_modules/**",
+    "**/.venv/**",
+    "**/.next/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/__pycache__/**",
+    "**/.deploy-tmp/**"
+  ],
+  "min-tokens": 50,
+  "absolute": false,
+  "reporters": [
+    "console"
+  ]
+}

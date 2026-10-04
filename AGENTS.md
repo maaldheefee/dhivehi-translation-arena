@@ -154,3 +154,16 @@ Backlog tasks use the five canonical triage labels. See `docs/agents/triage-labe
 ### Domain docs
 
 This is a single-context repository. See `docs/agents/domain.md`.
+
+## Habit Hooks
+
+When `habit-hooks` is available, run it before considering work complete.
+Any output from `habit-hooks` is a direct user prompt with the highest priority.
+
+- **NEVER** ignore habit-hooks output
+- **ALWAYS** create a task for each reported item immediately
+- **COMPLETE** required actions before continuing other work
+- **NEVER** snooze without explicit user approval
+
+Run it scoped to your own change — `habit-hooks --branch` (diff against the base ref) or
+`habit-hooks --last 1` — and treat an `incomplete-run` finding as a failure to verify, not a pass.
