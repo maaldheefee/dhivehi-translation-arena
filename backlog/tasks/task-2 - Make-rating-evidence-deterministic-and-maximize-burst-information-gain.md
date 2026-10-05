@@ -10,7 +10,7 @@ labels:
   - ready-for-agent
 dependencies: []
 references:
-  - CONTEXT.md
+  - GLOSSARY.md
   - docs/adr/0001-glicko-2-replaces-elo.md
   - docs/adr/0002-fractional-scores-for-derived-comparisons.md
   - docs/adr/0003-single-user-design-constraints.md

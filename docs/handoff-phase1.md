@@ -42,7 +42,7 @@ Phase 1 (Glicko-2 Migration) is complete and committed. All 50 tests pass (38 Gl
 ### Documentation
 - ADRs: `docs/adr/0001-glicko-2-replaces-elo.md`, `docs/adr/0002-fractional-scores-for-derived-comparisons.md`, `docs/adr/0003-single-user-design-constraints.md`
 - `docs/elo-improvement-plan.md`: full plan with all phases
-- `CONTEXT.md`: project context
+- `GLOSSARY.md`: project context
 
 ## Known Issues
 - `ty check` reports ~30 SQLAlchemy `Column[Unknown]` vs runtime type mismatches — standard pattern in this codebase, not actionable without Mypy plugin or typed-column wrappers.
