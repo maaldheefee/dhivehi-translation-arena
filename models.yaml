@@ -912,3 +912,303 @@ glm-5.3-flash-t0.3:
   base_model: GLM 5.3 Flash
   temperature: 0.3
   preset_name: Provider-Default Thinking, Temp 0.3
+
+# ==================== Gemini 3.8 Flash ====================
+
+gemini-3.8-flash-t1.0:
+  name: google/gemini-3.8-flash
+  display_name: Gemini 3.8 Flash (Minimal Thinking, T1.0)
+  type: openrouter
+  input_cost_per_mtok: 0.825
+  output_cost_per_mtok: 4.125
+  is_active: true
+  timeout: 180.0
+  base_model: Gemini 3.8 Flash
+  temperature: 1.0
+  reasoning:
+    effort: minimal
+  preset_name: Minimal Thinking, Temp 1.0
+
+gemini-3.8-flash-t0.3:
+  name: google/gemini-3.8-flash
+  display_name: Gemini 3.8 Flash (Minimal Thinking, T0.3)
+  type: openrouter
+  input_cost_per_mtok: 0.825
+  output_cost_per_mtok: 4.125
+  is_active: true
+  timeout: 180.0
+  base_model: Gemini 3.8 Flash
+  temperature: 0.3
+  reasoning:
+    effort: minimal
+  preset_name: Minimal Thinking, Temp 0.3
+
+# ==================== Gemini 4 Carbon ====================
+
+gemini-4-carbon-t1.0:
+  name: google/gemini-4-carbon
+  display_name: Gemini 4 Carbon (Minimal Thinking, T1.0)
+  type: openrouter
+  input_cost_per_mtok: 2.0
+  output_cost_per_mtok: 10.0
+  is_active: true
+  timeout: 180.0
+  base_model: Gemini 4 Carbon
+  temperature: 1.0
+  reasoning:
+    effort: minimal
+  preset_name: Minimal Thinking, Temp 1.0
+
+gemini-4-carbon-t0.3:
+  name: google/gemini-4-carbon
+  display_name: Gemini 4 Carbon (Minimal Thinking, T0.3)
+  type: openrouter
+  input_cost_per_mtok: 2.0
+  output_cost_per_mtok: 10.0
+  is_active: true
+  timeout: 180.0
+  base_model: Gemini 4 Carbon
+  temperature: 0.3
+  reasoning:
+    effort: minimal
+  preset_name: Minimal Thinking, Temp 0.3
+
+# ==================== Claude Opus 5.5 ====================
+
+claude-opus-5.5-t1.0:
+  name: anthropic/claude-opus-5.5
+  display_name: Claude Opus 5.5 (Minimal Thinking, T1.0)
+  type: openrouter
+  input_cost_per_mtok: 4.0
+  output_cost_per_mtok: 20.0
+  is_active: true
+  timeout: 180.0
+  base_model: Claude Opus 5.5
+  temperature: 1.0
+  reasoning:
+    effort: minimal
+  preset_name: Minimal Thinking, Temp 1.0
+
+claude-opus-5.5-t0.3:
+  name: anthropic/claude-opus-5.5
+  display_name: Claude Opus 5.5 (Minimal Thinking, T0.3)
+  type: openrouter
+  input_cost_per_mtok: 4.0
+  output_cost_per_mtok: 20.0
+  is_active: true
+  timeout: 180.0
+  base_model: Claude Opus 5.5
+  temperature: 0.3
+  reasoning:
+    effort: minimal
+  preset_name: Minimal Thinking, Temp 0.3
+
+# ==================== Claude Sonnet 5.5 ====================
+
+claude-sonnet-5.5-t1.0:
+  name: anthropic/claude-sonnet-5.5
+  display_name: Claude Sonnet 5.5 (Minimal Thinking, T1.0)
+  type: openrouter
+  input_cost_per_mtok: 2.0
+  output_cost_per_mtok: 10.0
+  is_active: true
+  timeout: 180.0
+  base_model: Claude Sonnet 5.5
+  temperature: 1.0
+  reasoning:
+    effort: minimal
+  preset_name: Minimal Thinking, Temp 1.0
+
+claude-sonnet-5.5-t0.3:
+  name: anthropic/claude-sonnet-5.5
+  display_name: Claude Sonnet 5.5 (Minimal Thinking, T0.3)
+  type: openrouter
+  input_cost_per_mtok: 2.0
+  output_cost_per_mtok: 10.0
+  is_active: true
+  timeout: 180.0
+  base_model: Claude Sonnet 5.5
+  temperature: 0.3
+  reasoning:
+    effort: minimal
+  preset_name: Minimal Thinking, Temp 0.3
+
+# ==================== Claude Haiku 5.5 ====================
+
+claude-haiku-5.5-t1.0:
+  name: anthropic/claude-haiku-5.5
+  display_name: Claude Haiku 5.5 (No Reasoning, T1.0)
+  type: openrouter
+  input_cost_per_mtok: 0.1
+  output_cost_per_mtok: 0.5
+  is_active: true
+  timeout: 180.0
+  base_model: Claude Haiku 5.5
+  temperature: 1.0
+  reasoning:
+    effort: none
+  preset_name: No Reasoning, Temp 1.0
+
+claude-haiku-5.5-t0.3:
+  name: anthropic/claude-haiku-5.5
+  display_name: Claude Haiku 5.5 (No Reasoning, T0.3)
+  type: openrouter
+  input_cost_per_mtok: 0.1
+  output_cost_per_mtok: 0.5
+  is_active: true
+  timeout: 180.0
+  base_model: Claude Haiku 5.5
+  temperature: 0.3
+  reasoning:
+    effort: none
+  preset_name: No Reasoning, Temp 0.3
+
+# ==================== GPT-6.1 Sol ====================
+
+gpt-6.1-sol-t1.0:
+  name: openai/gpt-6.1-sol
+  display_name: GPT-6.1 Sol (Minimal Reasoning, T1.0)
+  type: openrouter
+  input_cost_per_mtok: 2.0
+  output_cost_per_mtok: 10.0
+  is_active: true
+  timeout: 180.0
+  base_model: GPT-6.1 Sol
+  temperature: 1.0
+  reasoning:
+    effort: minimal
+  preset_name: Minimal Reasoning, Temp 1.0
+
+gpt-6.1-sol-t0.3:
+  name: openai/gpt-6.1-sol
+  display_name: GPT-6.1 Sol (Minimal Reasoning, T0.3)
+  type: openrouter
+  input_cost_per_mtok: 2.0
+  output_cost_per_mtok: 10.0
+  is_active: true
+  timeout: 180.0
+  base_model: GPT-6.1 Sol
+  temperature: 0.3
+  reasoning:
+    effort: minimal
+  preset_name: Minimal Reasoning, Temp 0.3
+
+# ==================== GPT-6.1 Terra ====================
+
+gpt-6.1-terra-t1.0:
+  name: openai/gpt-6.1-terra
+  display_name: GPT-6.1 Terra (No Reasoning, T1.0)
+  type: openrouter
+  input_cost_per_mtok: 1.0
+  output_cost_per_mtok: 5.0
+  is_active: true
+  timeout: 180.0
+  base_model: GPT-6.1 Terra
+  temperature: 1.0
+  reasoning:
+    effort: none
+  preset_name: No Reasoning, Temp 1.0
+
+gpt-6.1-terra-t0.3:
+  name: openai/gpt-6.1-terra
+  display_name: GPT-6.1 Terra (No Reasoning, T0.3)
+  type: openrouter
+  input_cost_per_mtok: 1.0
+  output_cost_per_mtok: 5.0
+  is_active: true
+  timeout: 180.0
+  base_model: GPT-6.1 Terra
+  temperature: 0.3
+  reasoning:
+    effort: none
+  preset_name: No Reasoning, Temp 0.3
+
+# ==================== GPT-6 Luna ====================
+
+gpt-6-luna-t1.0:
+  name: openai/gpt-6-luna
+  display_name: GPT-6 Luna (No Reasoning, T1.0)
+  type: openrouter
+  input_cost_per_mtok: 0.1
+  output_cost_per_mtok: 0.5
+  is_active: true
+  timeout: 180.0
+  base_model: GPT-6 Luna
+  temperature: 1.0
+  reasoning:
+    effort: none
+  preset_name: No Reasoning, Temp 1.0
+
+gpt-6-luna-t0.3:
+  name: openai/gpt-6-luna
+  display_name: GPT-6 Luna (No Reasoning, T0.3)
+  type: openrouter
+  input_cost_per_mtok: 0.1
+  output_cost_per_mtok: 0.5
+  is_active: true
+  timeout: 180.0
+  base_model: GPT-6 Luna
+  temperature: 0.3
+  reasoning:
+    effort: none
+  preset_name: No Reasoning, Temp 0.3
+
+# ==================== DeepSeek V4.1 Flash ====================
+
+deepseek-v4.1-flash-t1.0:
+  name: deepseek/deepseek-v4.1-flash
+  display_name: DeepSeek V4.1 Flash (No Reasoning, T1.0)
+  type: openrouter
+  input_cost_per_mtok: 0.3
+  output_cost_per_mtok: 1.2
+  is_active: true
+  timeout: 180.0
+  base_model: DeepSeek V4.1 Flash
+  temperature: 1.0
+  reasoning:
+    effort: none
+  preset_name: No Reasoning, Temp 1.0
+
+deepseek-v4.1-flash-t0.3:
+  name: deepseek/deepseek-v4.1-flash
+  display_name: DeepSeek V4.1 Flash (No Reasoning, T0.3)
+  type: openrouter
+  input_cost_per_mtok: 0.3
+  output_cost_per_mtok: 1.2
+  is_active: true
+  timeout: 180.0
+  base_model: DeepSeek V4.1 Flash
+  temperature: 0.3
+  reasoning:
+    effort: none
+  preset_name: No Reasoning, Temp 0.3
+
+# ==================== Muse Spark 1.3 ====================
+
+muse-spark-1.3-t1.0:
+  name: meta/muse-spark-1.3
+  display_name: Muse Spark 1.3 (Minimal Reasoning, T1.0)
+  type: openrouter
+  input_cost_per_mtok: 1.25
+  output_cost_per_mtok: 4.25
+  is_active: true
+  timeout: 180.0
+  base_model: Muse Spark 1.3
+  temperature: 1.0
+  reasoning:
+    effort: minimal
+  preset_name: Minimal Reasoning, Temp 1.0
+
+muse-spark-1.3-t0.3:
+  name: meta/muse-spark-1.3
+  display_name: Muse Spark 1.3 (Minimal Reasoning, T0.3)
+  type: openrouter
+  input_cost_per_mtok: 1.25
+  output_cost_per_mtok: 4.25
+  is_active: true
+  timeout: 180.0
+  base_model: Muse Spark 1.3
+  temperature: 0.3
+  reasoning:
+    effort: minimal
+  preset_name: Minimal Reasoning, Temp 0.3
