@@ -973,6 +973,96 @@ gemini-4-carbon-t0.3:
     effort: minimal
   preset_name: Minimal Thinking, Temp 0.3
 
+# ==================== Gemini 4 Argon ====================
+
+gemini-4-argon-t1.0:
+  name: google/gemini-4-argon
+  display_name: Gemini 4 Argon (Minimal Thinking, T1.0)
+  type: openrouter
+  input_cost_per_mtok: 2.0
+  output_cost_per_mtok: 10.0
+  is_active: true
+  timeout: 180.0
+  base_model: Gemini 4 Argon
+  temperature: 1.0
+  reasoning:
+    effort: minimal
+  preset_name: Minimal Thinking, Temp 1.0
+
+gemini-4-argon-t0.3:
+  name: google/gemini-4-argon
+  display_name: Gemini 4 Argon (Minimal Thinking, T0.3)
+  type: openrouter
+  input_cost_per_mtok: 2.0
+  output_cost_per_mtok: 10.0
+  is_active: true
+  timeout: 180.0
+  base_model: Gemini 4 Argon
+  temperature: 0.3
+  reasoning:
+    effort: minimal
+  preset_name: Minimal Thinking, Temp 0.3
+
+# ==================== Gemini 4 Hydrogen ====================
+
+gemini-4-hydrogen-t1.0:
+  name: google/gemini-4-hydrogen
+  display_name: Gemini 4 Hydrogen (Minimal Thinking, T1.0)
+  type: openrouter
+  input_cost_per_mtok: 1.5
+  output_cost_per_mtok: 7.5
+  is_active: true
+  timeout: 180.0
+  base_model: Gemini 4 Hydrogen
+  temperature: 1.0
+  reasoning:
+    effort: minimal
+  preset_name: Minimal Thinking, Temp 1.0
+
+gemini-4-hydrogen-t0.3:
+  name: google/gemini-4-hydrogen
+  display_name: Gemini 4 Hydrogen (Minimal Thinking, T0.3)
+  type: openrouter
+  input_cost_per_mtok: 1.5
+  output_cost_per_mtok: 7.5
+  is_active: true
+  timeout: 180.0
+  base_model: Gemini 4 Hydrogen
+  temperature: 0.3
+  reasoning:
+    effort: minimal
+  preset_name: Minimal Thinking, Temp 0.3
+
+# ==================== Gemini 4 Neon ====================
+
+gemini-4-neon-t1.0:
+  name: google/gemini-4-neon
+  display_name: Gemini 4 Neon (Minimal Thinking, T1.0)
+  type: openrouter
+  input_cost_per_mtok: 3.0
+  output_cost_per_mtok: 15.0
+  is_active: true
+  timeout: 180.0
+  base_model: Gemini 4 Neon
+  temperature: 1.0
+  reasoning:
+    effort: minimal
+  preset_name: Minimal Thinking, Temp 1.0
+
+gemini-4-neon-t0.3:
+  name: google/gemini-4-neon
+  display_name: Gemini 4 Neon (Minimal Thinking, T0.3)
+  type: openrouter
+  input_cost_per_mtok: 3.0
+  output_cost_per_mtok: 15.0
+  is_active: true
+  timeout: 180.0
+  base_model: Gemini 4 Neon
+  temperature: 0.3
+  reasoning:
+    effort: minimal
+  preset_name: Minimal Thinking, Temp 0.3
+
 # ==================== Claude Opus 5.5 ====================
 
 claude-opus-5.5-t1.0:
