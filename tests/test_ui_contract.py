@@ -51,3 +51,29 @@ def test_comparison_exposes_manual_and_direct_ai_judging():
     assert 'classList.toggle("selected", data.winner === "a")' in script
     assert 'classList.toggle("selected", data.winner === "b")' in script
     assert 'compareAiJudgeBtn.addEventListener("click", copyComparisonPrompt)' in script
+
+
+def test_stats_dashboard_renders_query_difficulty_distribution():
+    template = (PROJECT_ROOT / "templates" / "stats.html").read_text()
+
+    assert 'id="query-difficulty"' in template
+    assert "query_difficulty.groups" in template
+    assert 'class="difficulty-badge difficulty-{{ group.tier }}"' in template
+    assert '<details class="difficulty-details">' in template
+
+
+def test_query_difficulty_labels_exist_in_both_languages():
+    from app.i18n import TRANSLATIONS
+
+    keys = (
+        "query_difficulty_header",
+        "query_difficulty_subheader",
+        "query_difficulty_show_queries",
+        "difficulty",
+        "difficulty_easy",
+        "difficulty_medium",
+        "difficulty_hard",
+        "difficulty_unknown",
+    )
+    for lang in ("en", "dv"):
+        assert [key for key in keys if key not in TRANSLATIONS[lang]] == []

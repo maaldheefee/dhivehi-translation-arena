@@ -1401,6 +1401,42 @@ select {
 	color: var(--text-tertiary);
 }
 
+.difficulty-details {
+	margin-top: 1rem;
+}
+
+.difficulty-details summary {
+	cursor: pointer;
+	color: var(--primary);
+	font-weight: 600;
+	padding: 0.5rem 0;
+}
+
+.difficulty-badge {
+	display: inline-block;
+	padding: 0.15rem 0.5rem;
+	border-radius: var(--radius-sm);
+	font-size: 0.8rem;
+	font-weight: 600;
+	border: 1px solid currentColor;
+}
+
+.difficulty-easy {
+	color: var(--success);
+}
+
+.difficulty-medium {
+	color: var(--warning);
+}
+
+.difficulty-hard {
+	color: var(--danger);
+}
+
+.difficulty-unknown {
+	color: var(--text-secondary);
+}
+
 .rating-dist-bar {
 	display: flex;
 	height: 22px;

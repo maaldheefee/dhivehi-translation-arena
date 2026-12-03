@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Rating System**: Idempotent startup migration in `init_db.py` — adds missing Glicko-2 columns via ALTER TABLE and backfills data. Always runs backfill for NULL values to ensure resumability.
 - **Rating System**: ADRs 0001-0003 documenting Glicko-2 replacement, fractional scores, and single-user design constraints.
 - **Tests**: 38 tests covering Glicko-2 algorithm, fractional scoring, tie logic, rebuild idempotency/stable order, re-vote consistency, and partial vote preservation.
+- **Stats**: Added a Query Difficulty section to `/stats` — per-tier counts (easy/medium/hard/unknown) and a collapsible table listing every stored predefined query with its classified tier.
+- **Tests**: Added coverage for the query difficulty distribution (tier counts, ad-hoc exclusion, missing-map default) and its stats route wiring.
 
 ### Changed
 - **UI**: Major CSS refactor — expanded design token system (colors, shadows, radii, transitions, gradients), moved inline styles to semantic CSS classes, removed Tailwind utility classes from templates in favor of stylesheet-driven styling.

@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from app.config import get_config
 from app.database import db_session
 from app.models import ModelELO, Query, Translation, Vote
+from app.predefined_queries import PREDEFINED_QUERIES
 from app.services.elo_service import effective_rating_deviation
 
 
@@ -21,6 +22,22 @@ class GroupedStats(TypedDict):
     voted_generations: int
     source_word_count: int
     projected_cost_100k: NotRequired[float]
+
+
+class QueryDifficultyEntry(TypedDict):
+    query_id: int
+    source_text: str
+
+
+class QueryDifficultyGroup(TypedDict):
+    tier: str
+    count: int
+    queries: list[QueryDifficultyEntry]
+
+
+class QueryDifficultyDistribution(TypedDict):
+    total: int
+    groups: list[QueryDifficultyGroup]
 
 
 def calculate_model_scores():
@@ -495,6 +512,40 @@ def get_query_difficulty() -> dict[int, str]:
     _query_difficulty_cache = difficulty_map
     _query_difficulty_cache_time = now
     return _query_difficulty_cache
+
+
+DIFFICULTY_TIERS: tuple[str, ...] = ("easy", "medium", "hard", "unknown")
+
+
+def calculate_query_difficulty_distribution() -> QueryDifficultyDistribution:
+    """Summarize the difficulty tiers of the stored predefined queries.
+
+    Only the predefined pool is reported: ad-hoc user text never enters the
+    Evaluation Session policy, so its tier adds noise. A stored query missing
+    from the classifier map counts as unknown instead of disappearing from the
+    totals.
+    """
+    difficulty_by_id = get_query_difficulty()
+
+    session = cast(Session, db_session)
+    rows = (
+        session.query(Query.id, Query.source_text)
+        .filter(Query.source_text.in_(PREDEFINED_QUERIES))
+        .order_by(Query.id)
+        .all()
+    )
+
+    by_tier: dict[str, list[QueryDifficultyEntry]] = {tier: [] for tier in DIFFICULTY_TIERS}
+    for row in rows:
+        tier = difficulty_by_id.get(int(row.id), "unknown")
+        if tier not in by_tier:
+            tier = "unknown"
+        by_tier[tier].append({"query_id": int(row.id), "source_text": str(row.source_text)})
+
+    return {
+        "total": len(rows),
+        "groups": [{"tier": tier, "count": len(by_tier[tier]), "queries": by_tier[tier]} for tier in DIFFICULTY_TIERS],
+    }
 
 
 def calculate_global_stats():

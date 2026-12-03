@@ -204,6 +204,44 @@
         </div>
     </div>
 
+    <div class="stats-details" id="query-difficulty">
+        <div class="results-header">
+            <h3>{{ _('query_difficulty_header') }}</h3>
+            <p class="text-secondary" style="font-size: 0.85em; margin: 0.25rem 0 0;">{{ _('query_difficulty_subheader') }}</p>
+        </div>
+        <div class="global-stats-grid">
+            {% for group in query_difficulty.groups %}
+            <div class="stat-card">
+                <div class="stat-value">{{ group.count }}</div>
+                <div class="stat-label">{{ _('difficulty_' ~ group.tier) }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        <details class="difficulty-details">
+            <summary>{{ _('query_difficulty_show_queries', total=query_difficulty.total) }}</summary>
+            <div class="stats-table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">{{ _('source_text') }}</th>
+                        <th scope="col">{{ _('difficulty') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for group in query_difficulty.groups %}
+                    {% for query in group.queries %}
+                    <tr>
+                        <td>{{ query.source_text }}</td>
+                        <td><span class="difficulty-badge difficulty-{{ group.tier }}">{{ _('difficulty_' ~ group.tier) }}</span></td>
+                    </tr>
+                    {% endfor %}
+                    {% endfor %}
+                </tbody>
+            </table>
+            </div>
+        </details>
+    </div>
+
     <div class="stats-details">
         <h3>{{ _('cost_breakdown_header') }}</h3>
         <div class="stats-table-wrapper">
