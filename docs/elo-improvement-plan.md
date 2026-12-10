@@ -582,7 +582,7 @@ Write `rebuild_ratings_from_comparisons()` to reconstruct Glicko-2 ratings from 
   - [x] Show model uncertainty (RD) on leaderboard
   - [ ] Show pair coverage heatmap (which model pairs need more comparisons)
   - [ ] Show query difficulty distribution
-  - [ ] Show legacy ELO alongside Glicko-2 for comparison
+  - [x] Show legacy ELO alongside Glicko-2 for comparison
 
 ---
 
