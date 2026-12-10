@@ -141,6 +141,9 @@ def calculate_model_scores():
         rating_deviation = (
             effective_rating_deviation(elo_record, datetime.datetime.now(datetime.UTC)) if elo_record else 350.0
         )
+        # Pre-Glicko baseline is frozen at the migration value; drift compares the live rating to it.
+        legacy_elo_rating = elo_record.legacy_elo_rating if elo_record else None
+        legacy_elo_delta = None if legacy_elo_rating is None else elo_rating - legacy_elo_rating
         elo_wins = elo_record.wins if elo_record else 0
         elo_losses = elo_record.losses if elo_record else 0
         elo_ties = elo_record.ties if elo_record else 0
@@ -191,6 +194,8 @@ def calculate_model_scores():
                 # ELO data
                 "elo_rating": elo_rating,
                 "rating_deviation": rating_deviation,
+                "legacy_elo_rating": legacy_elo_rating,
+                "legacy_elo_delta": legacy_elo_delta,
                 "conservative_rating": conservative_rating,
                 "is_provisional": rating_deviation > 200,
                 "elo_wins": elo_wins,

@@ -80,6 +80,8 @@ TRANSLATIONS = {
         "mark_as_tie": "Mark as Tie",
         "skip": "Skip",
         "elo_rating": "ELO Rating",
+        "legacy_elo": "Legacy ELO",
+        "legacy_elo_help": "Pre-Glicko ELO preserved at the Glicko-2 migration. The number in brackets is the drift from that baseline to the current rating.",
         "total_translations": "Total Translations",
         "combined_score": "Combined Score",
         # Instructions & Budget
@@ -195,6 +197,8 @@ TRANSLATIONS = {
         "mark_as_tie": "ދެ ތަރުޖަމާ އެއްވަރު",
         "skip": "ދޫކޮށްލާ",
         "elo_rating": "އީލޯ ރޭޓިންގް",
+        "legacy_elo": "ކުރީގެ އީލޯ",
+        "legacy_elo_help": "ގްލިކޯ-2 އަށް ބަދަލުވުމުގެ ކުރިން ރައްކާކޮށްފައިވާ އީލޯ ރޭޓިންގް. ދެވަނަ އަދަދަކީ އެއިން މިހާރުގެ ރޭޓިންގަށް އައިސްފައިވާ ބަދަލު.",
         "total_translations": "ޖުމްލަ ތަރުޖަމާ",
         "combined_score": "ކޮމްބައިންޑް ސްކޯ",
         # Instructions & Budget

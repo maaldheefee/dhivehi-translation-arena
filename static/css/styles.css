@@ -1401,6 +1401,12 @@ select {
 	color: var(--text-tertiary);
 }
 
+.legacy-elo {
+	font-size: 0.7rem;
+	color: var(--text-tertiary);
+	cursor: help;
+}
+
 .rating-dist-bar {
 	display: flex;
 	height: 22px;
