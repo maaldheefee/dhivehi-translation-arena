@@ -1435,6 +1435,11 @@ select {
 
 .difficulty-unknown {
 	color: var(--text-secondary);
+
+.legacy-elo {
+	font-size: 0.7rem;
+	color: var(--text-tertiary);
+	cursor: help;
 }
 
 .rating-dist-bar {
