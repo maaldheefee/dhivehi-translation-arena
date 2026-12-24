@@ -837,7 +837,8 @@ deepseek-v4-pro-0813-t0.3:
   type: openrouter
   input_cost_per_mtok: 0.66
   output_cost_per_mtok: 1.98
-  is_active: true
+  is_active: false
+  deactivation_reason: "Poor quality: 25% win rate (23-59-9), avg 0.44/3, ELO 1675."
   timeout: 180.0
   base_model: DeepSeek V4 Pro 0813
   temperature: 0.3
@@ -1280,7 +1281,8 @@ gpt-6-luna-t1.0:
   type: openrouter
   input_cost_per_mtok: 0.1
   output_cost_per_mtok: 0.5
-  is_active: true
+  is_active: false
+  deactivation_reason: "Poor quality: avg -0.50/3, ELO 1570 (7-4-2)."
   timeout: 180.0
   base_model: GPT-6 Luna
   temperature: 1.0
