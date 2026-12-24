@@ -119,6 +119,9 @@
                         {% if model.is_provisional %}<div class="text-secondary">Provisional</div>{% endif %}
                         <div class="win-rate">{{ "%.1f"|format(model.elo_win_rate) }}% WR</div>
                         <div class="rd-badge" title="Rating Deviation (uncertainty)">RD: {{ "%.0f"|format(model.rating_deviation) }}</div>
+                        {% if model.legacy_elo_rating is not none %}
+                        <div class="legacy-elo" title="{{ _('legacy_elo_help') }}">{{ _('legacy_elo') }}: {{ "%.0f"|format(model.legacy_elo_rating) }} ({{ "%+.0f"|format(model.legacy_elo_delta) }})</div>
+                        {% endif %}
                     </td>
                     <td>
                         <span class="score-badge">{{ "%.0f"|format(model.conservative_rating) }}</span>
