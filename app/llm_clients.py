@@ -11,6 +11,23 @@ from app.config import ModelConfig, get_config
 logger = logging.getLogger(__name__)
 
 
+def _resolve_billed_cost(usage: dict) -> float | None:
+    """Return the actual request cost from OpenRouter usage data.
+
+    OpenRouter reports usage.cost = 0 for requests served through a BYOK
+    provider key. The provider-side charge is in
+    usage.cost_details.upstream_inference_cost.
+    """
+    billed = usage.get("cost")
+    if billed:
+        return float(billed)
+    cost_details = usage.get("cost_details") or {}
+    upstream = cost_details.get("upstream_inference_cost")
+    if upstream:
+        return float(upstream)
+    return float(billed) if billed is not None else None
+
+
 @dataclass(frozen=True)
 class TranslationResult:
     text: str
@@ -98,8 +115,8 @@ class TranslationClient:
             usage = data.get("usage") or {}
             input_tokens = usage.get("prompt_tokens") or len(text) / 4
             output_tokens = usage.get("completion_tokens") or len(translation) / 4
-            billed_cost = usage.get("cost")
-            cost = float(billed_cost) if billed_cost is not None else self._calculate_cost(input_tokens, output_tokens)
+            billed_cost = _resolve_billed_cost(usage)
+            cost = billed_cost if billed_cost is not None else self._calculate_cost(input_tokens, output_tokens)
             details = usage.get("completion_tokens_details") or {}
             prompt_details = usage.get("prompt_tokens_details") or {}
             attempts = ((data.get("openrouter_metadata") or {}).get("attempts") or [])
