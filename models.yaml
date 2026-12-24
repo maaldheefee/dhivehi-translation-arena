@@ -1153,7 +1153,8 @@ claude-sonnet-5.5-t1.0:
   type: openrouter
   input_cost_per_mtok: 2.0
   output_cost_per_mtok: 10.0
-  is_active: true
+  is_active: false
+  deactivation_reason: "T0.3 variant is better on both metrics (ELO 1661 vs 1539, avg 1.00 vs 0.00)."
   timeout: 180.0
   base_model: Claude Sonnet 5.5
   temperature: 1.0
