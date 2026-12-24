@@ -36,6 +36,23 @@ def _gap_to_score(gap: int) -> float:
         return 0.70
 
 
+def _rating_pair_outcome(
+    r1: int, r2: int, model1: str, model2: str, query_difficulty: str = "unknown"
+) -> tuple[str | None, str | None, float] | None:
+    """Map two star ratings to the pairwise comparison outcome.
+
+    Returns (winner_model, loser_model, score), or None when the pair is skipped.
+    Equal ratings are a 0.5 tie with no winner or loser.
+    """
+    if _should_skip_pair(r1, r2, query_difficulty):
+        return None
+    if r1 > r2:
+        return model1, model2, _gap_to_score(abs(r1 - r2))
+    if r2 > r1:
+        return model2, model1, _gap_to_score(abs(r1 - r2))
+    return None, None, 0.5
+
+
 def _should_skip_pair(r1: int, r2: int, query_difficulty: str = "unknown") -> bool:
     """Determine if a pair of ratings should be skipped (no comparison recorded).
 
@@ -206,23 +223,10 @@ def _derive_pairwise_from_votes(
 
         r1, r2 = v1["rating"], v2["rating"]
 
-        # Check tie-skip logic (difficulty-aware: 3★/3★ skipped on easy/unknown, tied on medium/hard)
-        if _should_skip_pair(r1, r2, query_difficulty):
+        outcome = _rating_pair_outcome(r1, r2, str(t1.model), str(t2.model), query_difficulty)
+        if outcome is None:
             continue
-
-        if r1 > r2:
-            winner_model = str(t1.model)
-            loser_model = str(t2.model)
-            score = _gap_to_score(abs(r1 - r2))
-        elif r2 > r1:
-            winner_model = str(t2.model)
-            loser_model = str(t1.model)
-            score = _gap_to_score(abs(r1 - r2))
-        else:
-            # Equal ratings: tie (0.5) for 1-star and 2-star
-            winner_model = None
-            loser_model = None
-            score = 0.5
+        winner_model, loser_model, score = outcome
 
         try:
             # Store comparison without incremental rating update;
