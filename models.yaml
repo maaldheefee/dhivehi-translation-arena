@@ -1247,7 +1247,8 @@ gpt-6.1-terra-t1.0:
   type: openrouter
   input_cost_per_mtok: 1.0
   output_cost_per_mtok: 5.0
-  is_active: true
+  is_active: false
+  deactivation_reason: "Poor quality: ELO 1484 (0-4-4), avg -1.00/3."
   timeout: 180.0
   base_model: GPT-6.1 Terra
   temperature: 1.0
@@ -1261,7 +1262,8 @@ gpt-6.1-terra-t0.3:
   type: openrouter
   input_cost_per_mtok: 1.0
   output_cost_per_mtok: 5.0
-  is_active: true
+  is_active: false
+  deactivation_reason: "Poor quality: ELO 1484 (0-4-4), avg -1.00/3."
   timeout: 180.0
   base_model: GPT-6.1 Terra
   temperature: 0.3
@@ -1372,7 +1374,8 @@ muse-spark-1.3-t1.0:
   type: openrouter
   input_cost_per_mtok: 1.25
   output_cost_per_mtok: 4.25
-  is_active: true
+  is_active: false
+  deactivation_reason: "Poor quality: ELO 1433 (1-12-1), avg -1.00/3."
   timeout: 180.0
   base_model: Muse Spark 1.3
   temperature: 1.0
