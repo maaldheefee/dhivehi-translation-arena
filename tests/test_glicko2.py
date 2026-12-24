@@ -103,7 +103,7 @@ class TestDeterministicRatingInputs:
 
         effective = effective_rating_deviation(record, last + timedelta(weeks=52))
 
-        assert effective > 300
+        assert 140 < effective < 200
         assert record.rating_deviation == 80.0
 
     def test_raw_comparisons_have_a_total_replay_order(self, session):
@@ -854,6 +854,164 @@ class TestVoteDerivation:
         session.commit()
         assert vote_service.rebuild_rating_projections() == 3
         assert session.query(PairwiseComparison).count() == 3
+
+    def test_process_votes_passes_query_difficulty_for_hard_3_star_ties(self, session, monkeypatch):
+        """3-star ties on hard queries should be recorded during both live votes and rebuilds."""
+        from app.services import vote_service
+
+        monkeypatch.setattr(vote_service, "db_session", session)
+
+        user = User(username="hard-tie-user", password_hash="x")
+        baseline = Query(source_text="baseline-query")
+        hard_query = Query(source_text="hard-query")
+        session.add_all([user, baseline, hard_query])
+        session.flush()
+
+        # Establish high global averages (3-star) for anchor-a and anchor-b on baseline.
+        for pos, model in enumerate(("anchor-a", "anchor-b"), 1):
+            t_base = Translation(
+                query_id=baseline.id,
+                model=model,
+                translation=f"base-{model}",
+                system_prompt="sp",
+                position=pos,
+                user_id=user.id,
+            )
+            session.add(t_base)
+            session.flush()
+            session.add(Vote(user_id=user.id, query_id=baseline.id, translation_id=t_base.id, rating=3))
+
+        # On hard_query, anchor-a and anchor-b both fail (-1), pulling the query residual <= -0.3
+        # even after contender-a and contender-b both score 3-star on it.
+        t_hard_anchor_a = Translation(
+            query_id=hard_query.id,
+            model="anchor-a",
+            translation="fail-a",
+            system_prompt="sp",
+            position=1,
+            user_id=user.id,
+        )
+        t_hard_anchor_b = Translation(
+            query_id=hard_query.id,
+            model="anchor-b",
+            translation="fail-b",
+            system_prompt="sp",
+            position=2,
+            user_id=user.id,
+        )
+        t_contender_a = Translation(
+            query_id=hard_query.id,
+            model="contender-a",
+            translation="win-a",
+            system_prompt="sp",
+            position=3,
+            user_id=user.id,
+        )
+        t_contender_b = Translation(
+            query_id=hard_query.id,
+            model="contender-b",
+            translation="win-b",
+            system_prompt="sp",
+            position=4,
+            user_id=user.id,
+        )
+        session.add_all([t_hard_anchor_a, t_hard_anchor_b, t_contender_a, t_contender_b])
+        session.commit()
+
+        first = vote_service.process_votes(
+            user.id,
+            hard_query.id,
+            [
+                {"translation_id": t_hard_anchor_a.id, "rating": -1},
+                {"translation_id": t_hard_anchor_b.id, "rating": -1},
+            ],
+            datetime(2025, 4, 1, tzinfo=UTC),
+        )
+        assert first["success"] is True
+
+        second = vote_service.process_votes(
+            user.id,
+            hard_query.id,
+            [
+                {"translation_id": t_contender_a.id, "rating": 3},
+                {"translation_id": t_contender_b.id, "rating": 3},
+            ],
+            datetime(2025, 4, 2, tzinfo=UTC),
+        )
+        assert second["success"] is True
+
+        live_tie = (
+            session.query(PairwiseComparison)
+            .filter(
+                PairwiseComparison.query_id == hard_query.id,
+                PairwiseComparison.source == "derived",
+                PairwiseComparison.translation_a_id == t_contender_a.id,
+                PairwiseComparison.translation_b_id == t_contender_b.id,
+            )
+            .one_or_none()
+        )
+        assert live_tie is not None
+        assert live_tie.winner_model is None
+        assert live_tie.score == 0.5
+
+        vote_service.rebuild_rating_projections()
+        rebuilt_tie = (
+            session.query(PairwiseComparison)
+            .filter(
+                PairwiseComparison.query_id == hard_query.id,
+                PairwiseComparison.source == "derived",
+                PairwiseComparison.translation_a_id == t_contender_a.id,
+                PairwiseComparison.translation_b_id == t_contender_b.id,
+            )
+            .one_or_none()
+        )
+        assert rebuilt_tie is not None
+        assert rebuilt_tie.winner_model is None
+        assert rebuilt_tie.score == 0.5
+
+    def test_explicit_comparison_supersedes_derived_without_double_counting(self, session, monkeypatch):
+        """An explicit A/B verdict supersedes the derived pair on the same two translations."""
+        user, query, t1, t2 = self._create_test_data(session)
+        from app.services import vote_service
+
+        monkeypatch.setattr(vote_service, "db_session", session)
+
+        # Derived 3-star vs 2-star (gap=1 -> score=0.70)
+        assert (
+            vote_service.process_votes(
+                user.id,
+                query.id,
+                [
+                    {"translation_id": t1.id, "rating": 3},
+                    {"translation_id": t2.id, "rating": 2},
+                ],
+                datetime(2025, 5, 1, tzinfo=UTC),
+            )["success"]
+            is True
+        )
+
+        # Explicit A/B verdict on the same translation pair
+        service = ELOService(session)
+        service.record_comparison(
+            query_id=query.id,
+            user_id=user.id,
+            winner_model=str(t1.model),
+            loser_model=str(t2.model),
+            translation_a_id=t1.id,
+            translation_b_id=t2.id,
+            source="explicit",
+        )
+        live_state = _serialize_rating_state(session.query(ModelELO).all())
+
+        # Each model should have only 1 match (the explicit verdict), not 2
+        rec_a = service.get_or_create("model-a")
+        rec_b = service.get_or_create("model-b")
+        assert rec_a.total_matches == 1
+        assert rec_b.total_matches == 1
+
+        service.rebuild_ratings_from_comparisons()
+        rebuilt_state = _serialize_rating_state(session.query(ModelELO).all())
+        assert live_state == rebuilt_state
 
 
 # --- Pair priority tests ---

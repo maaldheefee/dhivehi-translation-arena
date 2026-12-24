@@ -174,7 +174,9 @@ class Config:
     # Glicko-2 parameters
     GLICKO_TAU: ClassVar[float] = 0.5
     GLICKO_MIN_RD: ClassVar[float] = 80.0
-    GLICKO_C_PER_WEEK: ClassVar[float] = 48.6
+    # Tuned for sporadic single-user bursts: RD grows from 80 to ~111 over 4 months
+    # and ~152 over 1 year, preserving anchor calibration while staying responsive.
+    GLICKO_C_PER_WEEK: ClassVar[float] = 18.0
     GLICKO_INITIAL_RD: ClassVar[float] = 350.0
     GLICKO_INITIAL_VOLATILITY: ClassVar[float] = 0.06
     DEFAULT_RATING: ClassVar[float] = 1500.0

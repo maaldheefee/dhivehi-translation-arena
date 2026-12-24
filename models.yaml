@@ -136,7 +136,8 @@ gemini-3-flash-low-t1.0:
   type: openrouter
   input_cost_per_mtok: 0.5
   output_cost_per_mtok: 3.0
-  is_active: true
+  is_active: false
+  deactivation_reason: "Older generation (avg 1.67/3, ELO 1797); superseded by Gemini 3.7/3.8 Flash."
   reasoning:
     effort: minimal
   timeout: 180.0
@@ -192,7 +193,8 @@ gemini-3.1-flash-lite-t0.1:
   type: openrouter
   input_cost_per_mtok: 0.25
   output_cost_per_mtok: 1.5
-  is_active: true
+  is_active: false
+  deactivation_reason: "Older generation with 31% rejection rate (5/16 rejected), avg 1.19/3, ELO 1722."
   base_model: Gemini 3.1 Flash Lite
   temperature: 0.1
   preset_name: Temp 0.1
@@ -205,7 +207,8 @@ gemini-3.5-flash-t1.0:
   type: openrouter
   input_cost_per_mtok: 1.5
   output_cost_per_mtok: 9.0
-  is_active: true
+  is_active: false
+  deactivation_reason: "Older generation ($9/MTok out); superseded by cheaper, stronger Gemini 3.7/3.8 Flash."
   timeout: 180.0
   base_model: Gemini 3.5 Flash
   temperature: 1.0
@@ -408,7 +411,8 @@ claude-opus-4.6-t0.1:
   type: openrouter
   input_cost_per_mtok: 5.0
   output_cost_per_mtok: 25.0
-  is_active: true
+  is_active: false
+  deactivation_reason: "Superseded by cheaper Claude Opus 5.5 ($20 vs $25/MTok out) and outperformed by Claude Opus 4.5 T0.1 anchor (ELO 1682 vs 1856)."
   base_model: Claude Opus 4.6
   temperature: 0.1
   preset_name: Temp 0.1
@@ -537,7 +541,8 @@ deepseek-v4-pro-t0.85:
   type: openrouter
   input_cost_per_mtok: 1.44
   output_cost_per_mtok: 2.88
-  is_active: true
+  is_active: false
+  deactivation_reason: "Older snapshot (ELO 1563, $2.88/MTok out); superseded by DeepSeek V4 Pro 0813 (ELO 1699, $1.98/MTok)."
   base_model: DeepSeek V4 Pro
   temperature: 0.85
   preset_name: Temp 0.85
@@ -665,7 +670,8 @@ gemini-3.6-flash-t0.3:
   type: openrouter
   input_cost_per_mtok: 0.75
   output_cost_per_mtok: 3.75
-  is_active: true
+  is_active: false
+  deactivation_reason: "Superseded by Gemini 3.7 Flash (higher ELO and half the output cost) and Gemini 3.8 Flash."
   timeout: 180.0
   base_model: Gemini 3.6 Flash
   temperature: 0.3
@@ -705,7 +711,8 @@ gemini-3.7-flash-t1.0:
   type: openrouter
   input_cost_per_mtok: 0.375
   output_cost_per_mtok: 1.875
-  is_active: true
+  is_active: false
+  deactivation_reason: "Redundant 3rd Gemini 3.7 Flash preset; outperformed by T0.3 (avg 2.67 vs 1.85) and Medium T1.0 (avg 3.00)."
   timeout: 180.0
   base_model: Gemini 3.7 Flash
   temperature: 1.0
@@ -749,7 +756,8 @@ muse-glimmer-30b-t1.0:
   type: openrouter
   input_cost_per_mtok: 0.35
   output_cost_per_mtok: 1.5
-  is_active: true
+  is_active: false
+  deactivation_reason: "Very poor quality: 67% rejection rate, avg -1.33/3, ELO 1290 (3-20-4)."
   timeout: 180.0
   base_model: Muse Glimmer 30B
   temperature: 1.0
@@ -763,7 +771,8 @@ muse-glimmer-30b-t0.3:
   type: openrouter
   input_cost_per_mtok: 0.35
   output_cost_per_mtok: 1.5
-  is_active: true
+  is_active: false
+  deactivation_reason: "Very poor quality: 60% rejection rate, avg -1.20/3, ELO 1285 (1-18-3)."
   timeout: 180.0
   base_model: Muse Glimmer 30B
   temperature: 0.3
@@ -779,7 +788,8 @@ muse-spark-1.2-t1.0:
   type: openrouter
   input_cost_per_mtok: 1.25
   output_cost_per_mtok: 4.25
-  is_active: true
+  is_active: false
+  deactivation_reason: "Poor quality (avg -0.14/3, 43% rejections, ELO 1386) and superseded by Muse Spark 1.3."
   timeout: 180.0
   base_model: Muse Spark 1.2
   temperature: 1.0
@@ -793,7 +803,8 @@ muse-spark-1.2-t0.3:
   type: openrouter
   input_cost_per_mtok: 1.25
   output_cost_per_mtok: 4.25
-  is_active: true
+  is_active: false
+  deactivation_reason: "Poor quality (avg -0.67/3, 50% rejections, ELO 1415) and superseded by Muse Spark 1.3."
   timeout: 180.0
   base_model: Muse Spark 1.2
   temperature: 0.3
@@ -809,7 +820,8 @@ deepseek-v4-pro-0813-t1.0:
   type: openrouter
   input_cost_per_mtok: 0.66
   output_cost_per_mtok: 1.98
-  is_active: true
+  is_active: false
+  deactivation_reason: "Redundant preset; T0.3 variant is stronger in ELO (1699 vs 1626) with zero rejections."
   timeout: 180.0
   base_model: DeepSeek V4 Pro 0813
   temperature: 1.0
@@ -839,7 +851,8 @@ deepseek-v4-flash-0731-t1.0:
   type: openrouter
   input_cost_per_mtok: 0.14
   output_cost_per_mtok: 0.28
-  is_active: true
+  is_active: false
+  deactivation_reason: "Poor quality (avg -1.00/3, 67% rejections) and superseded by DeepSeek V4.1 Flash."
   timeout: 180.0
   base_model: DeepSeek V4 Flash 0731
   temperature: 1.0
@@ -853,7 +866,8 @@ deepseek-v4-flash-0731-t0.3:
   type: openrouter
   input_cost_per_mtok: 0.14
   output_cost_per_mtok: 0.28
-  is_active: true
+  is_active: false
+  deactivation_reason: "Poor quality (avg -0.50/3, 25% rejections) and superseded by DeepSeek V4.1 Flash."
   timeout: 180.0
   base_model: DeepSeek V4 Flash 0731
   temperature: 0.3
@@ -881,7 +895,8 @@ glm-5.3-t0.3:
   type: openrouter
   input_cost_per_mtok: 1.4
   output_cost_per_mtok: 4.4
-  is_active: true
+  is_active: false
+  deactivation_reason: "Paused under 30-model active cap (0 votes); screening T1.0 variant first."
   timeout: 180.0
   base_model: GLM 5.3
   temperature: 0.3
@@ -895,7 +910,8 @@ glm-5.3-flash-t1.0:
   type: openrouter
   input_cost_per_mtok: 0.075
   output_cost_per_mtok: 0.25
-  is_active: true
+  is_active: false
+  deactivation_reason: "Initial translation rejected (avg -2.00/3, 0-3-0); keeping full GLM 5.3 active instead."
   timeout: 180.0
   base_model: GLM 5.3 Flash
   temperature: 1.0
@@ -907,7 +923,8 @@ glm-5.3-flash-t0.3:
   type: openrouter
   input_cost_per_mtok: 0.075
   output_cost_per_mtok: 0.25
-  is_active: true
+  is_active: false
+  deactivation_reason: "Initial translation rejected (avg -2.00/3, 0-3-0); keeping full GLM 5.3 active instead."
   timeout: 180.0
   base_model: GLM 5.3 Flash
   temperature: 0.3
@@ -1175,7 +1192,8 @@ claude-haiku-5.5-t0.3:
   type: openrouter
   input_cost_per_mtok: 0.1
   output_cost_per_mtok: 0.5
-  is_active: true
+  is_active: false
+  deactivation_reason: "Paused under 30-model active cap (0 votes); screening T1.0 variant first for budget tier."
   timeout: 180.0
   base_model: Claude Haiku 5.5
   temperature: 0.3
@@ -1265,7 +1283,8 @@ gpt-6-luna-t0.3:
   type: openrouter
   input_cost_per_mtok: 0.1
   output_cost_per_mtok: 0.5
-  is_active: true
+  is_active: false
+  deactivation_reason: "Paused under 30-model active cap (0 votes); screening T1.0 variant first given prior Luna tier quality."
   timeout: 180.0
   base_model: GPT-6 Luna
   temperature: 0.3
@@ -1281,7 +1300,8 @@ deepseek-v4.1-flash-t1.0:
   type: openrouter
   input_cost_per_mtok: 0.3
   output_cost_per_mtok: 1.2
-  is_active: true
+  is_active: false
+  deactivation_reason: "Superseded by newer Dec 2026 snapshot DeepSeek V4.1 Flash 1214 (0 votes collected)."
   timeout: 180.0
   base_model: DeepSeek V4.1 Flash
   temperature: 1.0
@@ -1295,9 +1315,41 @@ deepseek-v4.1-flash-t0.3:
   type: openrouter
   input_cost_per_mtok: 0.3
   output_cost_per_mtok: 1.2
-  is_active: true
+  is_active: false
+  deactivation_reason: "Paused under 30-model active cap (0 votes); screening T1.0 variant first given prior DeepSeek Flash quality."
   timeout: 180.0
   base_model: DeepSeek V4.1 Flash
+  temperature: 0.3
+  reasoning:
+    effort: none
+  preset_name: No Reasoning, Temp 0.3
+
+# ==================== DeepSeek V4.1 Flash 1214 ====================
+
+deepseek-v4.1-flash-1214-t1.0:
+  name: deepseek/deepseek-v4.1-flash-1214
+  display_name: DeepSeek V4.1 Flash 1214 (No Reasoning, T1.0)
+  type: openrouter
+  input_cost_per_mtok: 0.012
+  output_cost_per_mtok: 0.12
+  is_active: true
+  timeout: 180.0
+  base_model: DeepSeek V4.1 Flash 1214
+  temperature: 1.0
+  reasoning:
+    effort: none
+  preset_name: No Reasoning, Temp 1.0
+
+deepseek-v4.1-flash-1214-t0.3:
+  name: deepseek/deepseek-v4.1-flash-1214
+  display_name: DeepSeek V4.1 Flash 1214 (No Reasoning, T0.3)
+  type: openrouter
+  input_cost_per_mtok: 0.012
+  output_cost_per_mtok: 0.12
+  is_active: false
+  deactivation_reason: "Paused under 30-model active cap (0 votes); screening T1.0 variant first."
+  timeout: 180.0
+  base_model: DeepSeek V4.1 Flash 1214
   temperature: 0.3
   reasoning:
     effort: none
@@ -1325,7 +1377,8 @@ muse-spark-1.3-t0.3:
   type: openrouter
   input_cost_per_mtok: 1.25
   output_cost_per_mtok: 4.25
-  is_active: true
+  is_active: false
+  deactivation_reason: "Paused under 30-model active cap (0 votes); screening T1.0 variant first given Muse Spark 1.2 quality."
   timeout: 180.0
   base_model: Muse Spark 1.3
   temperature: 0.3

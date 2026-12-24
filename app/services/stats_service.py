@@ -431,7 +431,7 @@ _query_difficulty_cache_time: float = 0
 QUERY_DIFFICULTY_CACHE_TTL = 300  # 5 minutes
 
 
-def get_query_difficulty() -> dict[int, str]:
+def get_query_difficulty(session: Session | None = None) -> dict[int, str]:
     """Classify queries by difficulty using model-adjusted residuals.
 
     residual = actual_rating - model_global_avg_rating
@@ -444,22 +444,23 @@ def get_query_difficulty() -> dict[int, str]:
     - unknown: < 3 votes or < 2 different models
 
     Returns a dict mapping query_id to difficulty tier string.
-    Uses a TTL cache.
+    Uses a TTL cache when no explicit session is supplied.
     """
     global _query_difficulty_cache, _query_difficulty_cache_time
 
+    use_cache = session is None
     now = time.time()
-    if _query_difficulty_cache is not None and (now - _query_difficulty_cache_time) < QUERY_DIFFICULTY_CACHE_TTL:
+    if use_cache and _query_difficulty_cache is not None and (now - _query_difficulty_cache_time) < QUERY_DIFFICULTY_CACHE_TTL:
         return _query_difficulty_cache
 
     from app.config import Config
     from app.models import Query as QueryModel
 
-    session = cast(Session, db_session)
+    active_session = session if session is not None else cast(Session, db_session)
 
     # Step 1: Compute global average rating per model
     model_avg_ratings = (
-        session.query(
+        active_session.query(
             Translation.model,
             func.avg(Vote.rating).label("avg_rating"),
         )
@@ -471,7 +472,7 @@ def get_query_difficulty() -> dict[int, str]:
 
     # Step 2: Compute residuals per vote and aggregate per query
     vote_data = (
-        session.query(
+        active_session.query(
             Vote.query_id,
             Translation.model,
             Vote.rating,
@@ -509,14 +510,15 @@ def get_query_difficulty() -> dict[int, str]:
             difficulty_map[query_id] = "medium"
 
     # Any queries with no votes at all are unknown
-    all_query_ids = {int(q.id) for q in session.query(QueryModel).all()}
+    all_query_ids = {int(q.id) for q in active_session.query(QueryModel).all()}
     for qid in all_query_ids:
         if qid not in difficulty_map:
             difficulty_map[qid] = "unknown"
 
-    _query_difficulty_cache = difficulty_map
-    _query_difficulty_cache_time = now
-    return _query_difficulty_cache
+    if use_cache:
+        _query_difficulty_cache = difficulty_map
+        _query_difficulty_cache_time = now
+    return difficulty_map
 
 
 DIFFICULTY_TIERS: tuple[str, ...] = ("easy", "medium", "hard", "unknown")

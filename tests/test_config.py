@@ -315,6 +315,30 @@ model-b:
     assert "model-b" in error_msg
 
 
+MAX_ACTIVE_MODELS = 30
+
+
+def test_active_models_within_cap():
+    """Active models must stay at or below the cap so single-user votes aren't diluted."""
+    models = _load_models_from_yaml()
+    active = [k for k, v in models.items() if v["is_active"]]
+    assert len(active) <= MAX_ACTIVE_MODELS, (
+        f"Active model count is {len(active)}, exceeding the cap of {MAX_ACTIVE_MODELS}. "
+        "Retire older, low-quality, or redundant models before activating new ones."
+    )
+
+
+def test_predefined_queries_are_unique_and_non_empty():
+    """All predefined queries must be non-empty, stripped, and unique."""
+    from app.predefined_queries import PREDEFINED_QUERIES
+
+    assert len(PREDEFINED_QUERIES) > 0
+    for idx, query in enumerate(PREDEFINED_QUERIES):
+        assert isinstance(query, str), f"Query at index {idx} is not a string"
+        assert query.strip() == query and query.strip(), f"Query at index {idx} is empty or has leading/trailing whitespace"
+    assert len(PREDEFINED_QUERIES) == len(set(PREDEFINED_QUERIES)), "PREDEFINED_QUERIES contains duplicate entries"
+
+
 def test_mandatory_reasoning_models_not_set_to_none():
     """Mandatory-reasoning models must not send effort=none (causes OpenRouter 400).
 

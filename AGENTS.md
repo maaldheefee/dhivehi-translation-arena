@@ -16,7 +16,9 @@ Before adding a model, research its recommended parameters:
 
 ### 2. Add Model Entries to `models.yaml`
 
-Always add **at least two variants**:
+Keep the active model pool at **at most 30 models** (`is_active: true`), enforced by `tests/test_config.py`. When adding new models, retire older, low-quality, or redundant models (see step 8) so the active count stays at or below 30.
+
+For unproven or budget-tier models, consider screening a single default temperature variant first (`is_active: true` on T1.0 only, keeping T0.3 inactive until initial votes justify testing it). For flagship or proven contenders, add **two variants**:
 
 1. **Recommended temperature** — the model's recommended default (use 1.0 if no specific recommendation exists).
 2. **Low temperature** — a low-temp variant (0.1 or 0.3) for comparison.
@@ -91,8 +93,8 @@ Temperature is always explicit in the key so the identifier is self-documenting.
 ### 6. Temperature Convention
 
 - **Default for new models: 1.0** — most modern models (Gemini 3+, Claude 4+, GPT-5+) recommend 1.0.
-- **Always add a low-temp variant** (0.1 or 0.3) to test whether lower temperature improves translation consistency.
-- For reasoning/thinking models, use the model's recommended temperature (often 1.0) and add a low-temp reasoning variant.
+- **Add a low-temp variant** (0.1 or 0.3) for flagship or proven models to test whether lower temperature improves translation consistency; for unproven or budget tiers, screen a single default variant first under the 30-model cap.
+- For reasoning/thinking models, use the model's recommended temperature (often 1.0) and add a low-temp reasoning variant when justified.
 - Older models that used 0.85 as default are kept as-is for historical data.
 
 ### 7. Validate and Deploy

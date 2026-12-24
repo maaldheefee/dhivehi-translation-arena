@@ -12,7 +12,7 @@ from app.database import db_session
 from app.models import PairwiseComparison, RatingBallot, Translation, Vote
 from app.repositories.vote_repository import VoteRepository
 from app.services.elo_service import get_elo_service
-from app.services.stats_service import invalidate_caches
+from app.services.stats_service import get_query_difficulty, invalidate_caches
 
 logger = logging.getLogger(__name__)
 
@@ -138,6 +138,7 @@ def process_votes(
             vote_map[translation_id] = vote
         session.flush()
 
+        query_difficulty = get_query_difficulty(session).get(query_id, "unknown")
         _derive_pairwise_from_votes(
             session,
             user_id,
@@ -147,6 +148,7 @@ def process_votes(
                 for vote in vote_map.values()
                 if vote.rating is not None
             ],
+            query_difficulty=query_difficulty,
             ballot=ballot,
             new_translation_ids={translation_id for translation_id, _ in new_items},
         )
@@ -288,6 +290,7 @@ def correct_vote(user_id: int, query_id: int, translation_id: int, rating: int) 
         ).delete()
         all_votes = session.query(Vote).filter(Vote.user_id == user_id, Vote.query_id == query_id).all()
         ballot_translation_ids = {item.translation_id for item in ballot.votes}
+        query_difficulty = get_query_difficulty(session).get(query_id, "unknown")
         _derive_pairwise_from_votes(
             session,
             user_id,
@@ -297,6 +300,7 @@ def correct_vote(user_id: int, query_id: int, translation_id: int, rating: int) 
                 for item in all_votes
                 if item.rating is not None
             ],
+            query_difficulty=query_difficulty,
             ballot=ballot,
             new_translation_ids=ballot_translation_ids,
         )
@@ -313,6 +317,7 @@ def rebuild_rating_projections() -> int:
     try:
         session.query(PairwiseComparison).filter(PairwiseComparison.source == "derived").delete()
         ballots = session.query(RatingBallot).order_by(RatingBallot.observed_at.asc(), RatingBallot.id.asc()).all()
+        difficulty_map = get_query_difficulty(session)
         seen: dict[tuple[int, int], dict[int, Vote]] = {}
         for ballot in ballots:
             key = (ballot.user_id, ballot.query_id)
@@ -328,6 +333,7 @@ def rebuild_rating_projections() -> int:
                     for vote in accumulated.values()
                     if vote.rating is not None
                 ],
+                query_difficulty=difficulty_map.get(ballot.query_id, "unknown"),
                 ballot=ballot,
                 new_translation_ids={vote.translation_id for vote in ballot.votes},
             )

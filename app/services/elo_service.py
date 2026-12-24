@@ -361,13 +361,32 @@ class ELOService:
                 created_at=observed_at,
             )
             self.session.add(comparison)
-            game = (
-                (winner_model, loser_model, score, 1.0)
-                if winner_model and loser_model
-                else (model_a, model_b, 0.5, 1.0)
-            )
-            self.apply_rating_period([game], observed_at)
-            self.session.commit()
+            self.session.flush()
+
+            has_superseded_derived = False
+            if source == "explicit":
+                has_superseded_derived = (
+                    self.session.query(PairwiseComparison.id)
+                    .filter(
+                        PairwiseComparison.user_id == user_id,
+                        PairwiseComparison.source == "derived",
+                        PairwiseComparison.translation_a_id.in_([translation_a_id, translation_b_id]),
+                        PairwiseComparison.translation_b_id.in_([translation_a_id, translation_b_id]),
+                    )
+                    .first()
+                    is not None
+                )
+
+            if has_superseded_derived:
+                self.rebuild_ratings_from_comparisons()
+            else:
+                game = (
+                    (winner_model, loser_model, score, 1.0)
+                    if winner_model and loser_model
+                    else (model_a, model_b, 0.5, 1.0)
+                )
+                self.apply_rating_period([game], observed_at)
+                self.session.commit()
             return comparison
         except Exception:
             self.session.rollback()
@@ -443,8 +462,30 @@ class ELOService:
             translations = self.session.query(Trans).filter(Trans.id.in_(trans_ids)).all()
             trans_map = {t.id: str(t.model) for t in translations}
 
+        explicit_pairs: set[tuple[int, int, int]] = {
+            (
+                int(c.user_id),
+                min(int(c.translation_a_id), int(c.translation_b_id)),
+                max(int(c.translation_a_id), int(c.translation_b_id)),
+            )
+            for c in comparisons
+            if c.source == "explicit" and c.translation_a_id and c.translation_b_id
+        }
+
         periods: dict[tuple[str, int], list[tuple[PairwiseComparison, str, str, float, float]]] = {}
         for c in comparisons:
+            if (
+                c.source == "derived"
+                and c.translation_a_id
+                and c.translation_b_id
+                and (
+                    int(c.user_id),
+                    min(int(c.translation_a_id), int(c.translation_b_id)),
+                    max(int(c.translation_a_id), int(c.translation_b_id)),
+                )
+                in explicit_pairs
+            ):
+                continue
             if c.winner_model and c.loser_model:
                 model_a = c.winner_model
                 model_b = c.loser_model
