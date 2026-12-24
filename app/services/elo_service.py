@@ -529,7 +529,7 @@ class ELOService:
 
         One-time migration function. Returns the number of comparisons derived.
         """
-        from app.services.vote_service import _gap_to_score, _should_skip_pair
+        from app.services.vote_service import _rating_pair_outcome
 
         vote_query = self.session.query(Vote)
         if user_id is not None:
@@ -571,23 +571,10 @@ class ELOService:
 
                 r1, r2 = v1.rating, v2.rating
 
-                # Check tie logic
-                if _should_skip_pair(r1, r2):
+                outcome = _rating_pair_outcome(r1, r2, str(t1.model), str(t2.model))
+                if outcome is None:
                     continue
-
-                if r1 > r2:
-                    winner_model = str(t1.model)
-                    loser_model = str(t2.model)
-                    score = _gap_to_score(abs(r1 - r2))
-                elif r2 > r1:
-                    winner_model = str(t2.model)
-                    loser_model = str(t1.model)
-                    score = _gap_to_score(abs(r1 - r2))
-                else:
-                    # Equal ratings: tie (0.5) for 1★ and 2★
-                    winner_model = None
-                    loser_model = None
-                    score = 0.5
+                winner_model, loser_model, score = outcome
 
                 self.record_comparison(
                     query_id=int(query_id),

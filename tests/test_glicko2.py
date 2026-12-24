@@ -17,7 +17,7 @@ from app.services.elo_service import (
     _weeks_between,
     effective_rating_deviation,
 )
-from app.services.vote_service import _gap_to_score, _should_skip_pair
+from app.services.vote_service import _gap_to_score, _rating_pair_outcome, _should_skip_pair
 
 
 @pytest.fixture
@@ -323,6 +323,25 @@ class TestGapToScore:
         """Gap >= 4 should always give 1.0."""
         assert _gap_to_score(5) == 1.0
         assert _gap_to_score(10) == 1.0
+
+
+class TestRatingPairOutcome:
+    """Tests for _rating_pair_outcome: the shared star-rating pair to comparison outcome mapping."""
+
+    def test_higher_rating_wins(self):
+        assert _rating_pair_outcome(3, 1, "model-a", "model-b") == ("model-a", "model-b", 0.85)
+
+    def test_higher_second_rating_wins(self):
+        assert _rating_pair_outcome(1, 3, "model-a", "model-b") == ("model-b", "model-a", 0.85)
+
+    def test_equal_ratings_are_a_tie_without_models(self):
+        assert _rating_pair_outcome(1, 1, "model-a", "model-b") == (None, None, 0.5)
+
+    def test_skipped_pair_returns_none(self):
+        assert _rating_pair_outcome(3, 3, "model-a", "model-b", "easy") is None
+
+    def test_top_tie_is_recorded_on_hard_queries(self):
+        assert _rating_pair_outcome(3, 3, "model-a", "model-b", "hard") == (None, None, 0.5)
 
 
 # --- Tie skip logic tests ---

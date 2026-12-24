@@ -40,6 +40,33 @@ class QueryDifficultyDistribution(TypedDict):
     groups: list[QueryDifficultyGroup]
 
 
+def _model_translation_aggregates(session: Session):
+    """Per-model count, total cost, and estimated source word count.
+
+    Word count estimation in SQLite: len(text) - len(replace(text, " ", "")) + 1.
+    """
+    word_count_expr = (
+        func.length(func.trim(Query.source_text)) - func.length(func.replace(func.trim(Query.source_text), " ", "")) + 1
+    )
+
+    return (
+        session.query(
+            Translation.model,
+            func.count(Translation.id).label("generations"),
+            func.sum(Translation.cost).label("total_cost"),
+            func.sum(
+                case(
+                    (Translation.input_word_count.is_not(None), Translation.input_word_count),
+                    (Query.source_text != "", word_count_expr),
+                    else_=0,
+                )
+            ).label("source_word_count"),
+        )
+        .outerjoin(Query, Translation.query_id == Query.id)
+        .group_by(Translation.model)
+    )
+
+
 def calculate_model_scores():
     """
     Calculates comprehensive scores and stats for each model, including cost-effectiveness.
@@ -53,34 +80,13 @@ def calculate_model_scores():
     model_stats = {}
 
     # Query 1: Aggregate appearances, cost, and estimated word count
-    # Word count estimation in SQLite: len(text) - len(replace(text, ' ', '')) + 1
-    word_count_expr = (
-        func.length(func.trim(Query.source_text)) - func.length(func.replace(func.trim(Query.source_text), " ", "")) + 1
-    )
-
-    trans_stats = (
-        session.query(
-            Translation.model,
-            func.count(Translation.id).label("appearances"),
-            func.sum(Translation.cost).label("total_cost"),
-            func.sum(
-                case(
-                    (Translation.input_word_count.is_not(None), Translation.input_word_count),
-                    (Query.source_text != "", word_count_expr),
-                    else_=0,
-                )
-            ).label("source_word_count"),
-        )
-        .outerjoin(Query, Translation.query_id == Query.id)
-        .group_by(Translation.model)
-        .all()
-    )
+    trans_stats = _model_translation_aggregates(session).all()
 
     for ts in trans_stats:
         model_stats[ts.model] = {
             "score": 0,
             "total_cost": ts.total_cost or 0.0,
-            "appearances": ts.appearances or 0,
+            "appearances": ts.generations or 0,
             "votes_cast": 0,
             "excellent_count": 0,
             "good_count": 0,
@@ -450,7 +456,11 @@ def get_query_difficulty(session: Session | None = None) -> dict[int, str]:
 
     use_cache = session is None
     now = time.time()
-    if use_cache and _query_difficulty_cache is not None and (now - _query_difficulty_cache_time) < QUERY_DIFFICULTY_CACHE_TTL:
+    if (
+        use_cache
+        and _query_difficulty_cache is not None
+        and (now - _query_difficulty_cache_time) < QUERY_DIFFICULTY_CACHE_TTL
+    ):
         return _query_difficulty_cache
 
     from app.config import Config
@@ -644,28 +654,7 @@ def get_cost_breakdown():
         if b_name and u_name not in upstream_base_models:
             upstream_base_models[u_name] = b_name
 
-    # Word count estimation in SQLite
-    word_count_expr = (
-        func.length(func.trim(Query.source_text)) - func.length(func.replace(func.trim(Query.source_text), " ", "")) + 1
-    )
-
-    trans_stats = (
-        session.query(
-            Translation.model,
-            func.count(Translation.id).label("total_generations"),
-            func.sum(Translation.cost).label("total_cost"),
-            func.sum(
-                case(
-                    (Translation.input_word_count.is_not(None), Translation.input_word_count),
-                    (Query.source_text != "", word_count_expr),
-                    else_=0,
-                )
-            ).label("source_word_count"),
-        )
-        .outerjoin(Query, Translation.query_id == Query.id)
-        .group_by(Translation.model)
-        .all()
-    )
+    trans_stats = _model_translation_aggregates(session).all()
 
     # For voted_generations, we need count of DISTINCT translations that received a vote per model
     voted_stats = (
@@ -709,7 +698,7 @@ def get_cost_breakdown():
 
         stats = grouped_stats[upstream_name]
         stats["total_cost"] += row.total_cost or 0.0
-        stats["total_generations"] += row.total_generations or 0
+        stats["total_generations"] += row.generations or 0
         stats["voted_generations"] += voted_map.get(model_key, 0)
         stats["source_word_count"] += row.source_word_count or 0
 

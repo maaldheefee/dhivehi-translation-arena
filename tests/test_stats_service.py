@@ -9,7 +9,7 @@ from sqlalchemy.orm import scoped_session, sessionmaker
 
 from app.blueprints import stats as stats_module
 from app.database import Base
-from app.models import Query
+from app.models import Query, Translation
 from app.services import stats_service
 
 
@@ -127,3 +127,38 @@ def test_stats_route_passes_query_difficulty_breakdown(monkeypatch):
 
     assert response.status_code == 200
     assert captured["query_difficulty"] == breakdown
+
+
+def test_cost_breakdown_aggregates_cost_and_estimated_words(session, monkeypatch):
+    """get_cost_breakdown groups per-model cost, counts, and estimated source words."""
+    monkeypatch.setattr(stats_service, "db_session", session)
+    words = Query(source_text="one two three")
+    empty = Query(source_text="")
+    session.add_all([words, empty])
+    session.flush()
+    session.add_all(
+        [
+            Translation(query_id=words.id, model="model-a", translation="x", system_prompt="p", position=1, cost=0.5),
+            Translation(query_id=empty.id, model="model-a", translation="x", system_prompt="p", position=2, cost=0.25),
+            Translation(
+                query_id=words.id,
+                model="model-b",
+                translation="x",
+                system_prompt="p",
+                position=1,
+                cost=2.0,
+                input_word_count=7,
+            ),
+        ]
+    )
+    session.commit()
+
+    breakdown = {row["model_name"]: row for row in stats_service.get_cost_breakdown()}
+
+    # model-a has no stored word count, so the SQLite expression counts the query text: "one two three" is 3 words.
+    assert breakdown["model-a"]["total_generations"] == 2
+    assert breakdown["model-a"]["total_cost"] == pytest.approx(0.75)
+    assert breakdown["model-a"]["source_word_count"] == 3
+    # A stored input_word_count takes priority over the text estimate.
+    assert breakdown["model-b"]["source_word_count"] == 7
+    assert breakdown["model-b"]["projected_cost_100k"] == pytest.approx(2.0 / 7 * 100000)
