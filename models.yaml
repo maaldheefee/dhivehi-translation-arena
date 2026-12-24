@@ -1121,7 +1121,8 @@ claude-opus-5.5-t1.0:
   type: openrouter
   input_cost_per_mtok: 4.0
   output_cost_per_mtok: 20.0
-  is_active: true
+  is_active: false
+  deactivation_reason: "No wins at premium cost: ELO 1492 (0-3-2), $20/MTok out."
   timeout: 180.0
   base_model: Claude Opus 5.5
   temperature: 1.0
@@ -1135,7 +1136,8 @@ claude-opus-5.5-t0.3:
   type: openrouter
   input_cost_per_mtok: 4.0
   output_cost_per_mtok: 20.0
-  is_active: true
+  is_active: false
+  deactivation_reason: "No wins at premium cost: ELO 1492 (0-3-2), $20/MTok out."
   timeout: 180.0
   base_model: Claude Opus 5.5
   temperature: 0.3
@@ -1181,7 +1183,8 @@ claude-haiku-5.5-t1.0:
   type: openrouter
   input_cost_per_mtok: 0.1
   output_cost_per_mtok: 0.5
-  is_active: true
+  is_active: false
+  deactivation_reason: "Poor quality: ELO 1287 (0-13-0), both votes rejected (avg -2.00/3)."
   timeout: 180.0
   base_model: Claude Haiku 5.5
   temperature: 1.0
@@ -1212,7 +1215,8 @@ gpt-6.1-sol-t1.0:
   type: openrouter
   input_cost_per_mtok: 2.0
   output_cost_per_mtok: 10.0
-  is_active: true
+  is_active: false
+  deactivation_reason: "No wins at premium cost: ELO 1528 (0-1-4), $10/MTok out."
   timeout: 180.0
   base_model: GPT-6.1 Sol
   temperature: 1.0
@@ -1226,7 +1230,8 @@ gpt-6.1-sol-t0.3:
   type: openrouter
   input_cost_per_mtok: 2.0
   output_cost_per_mtok: 10.0
-  is_active: true
+  is_active: false
+  deactivation_reason: "No wins at premium cost: ELO 1528 (0-1-4), $10/MTok out."
   timeout: 180.0
   base_model: GPT-6.1 Sol
   temperature: 0.3
@@ -1335,7 +1340,8 @@ deepseek-v4.1-flash-1214-t1.0:
   type: openrouter
   input_cost_per_mtok: 0.012
   output_cost_per_mtok: 0.12
-  is_active: true
+  is_active: false
+  deactivation_reason: "Poor quality: ELO 1416 (1-14-1), avg -1.00/3."
   timeout: 180.0
   base_model: DeepSeek V4.1 Flash 1214
   temperature: 1.0
